@@ -1,0 +1,113 @@
+@* Views/Account/SignIn.cshtml (or your preferred location) *@
+
+@{
+    ViewBag.Title = "Sign In";
+    Layout = "~/Views/Shared/_MainLayout.cshtml"; // Assuming you want to use your main layout
+}
+
+<div class="container">
+    <h2>Sign In</h2>
+
+    @using (Html.BeginForm("SignIn", "Account", FormMethod.Post)) // Replace "Account" with your actual controller name
+    {
+        @Html.AntiForgeryToken() // Add anti-forgery token for security
+
+        <div class="form-group">
+            @Html.Label("Name", "Name")
+            @Html.TextBox("Name", "", new { @class = "form-control" })
+            @Html.ValidationMessage("Name") // To display validation errors (if you have them in your model)
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Email", "Email")
+            @Html.TextBox("Email", "", new { @class = "form-control", type = "email" })
+            @Html.ValidationMessage("Email")
+        </div>
+
+        <div class="form-group">
+            @Html.Label("Password", "Password")
+            @Html.Password("Password", new { @class = "form-control" })
+            @Html.ValidationMessage("Password")
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign In</button>
+    }
+</div>
+
+<style>
+    /* Basic styling for the form */
+    .container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #343a40;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #495057;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+        .form-control:focus {
+            color: #495057;
+            background-color: #fff;
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+    .btn-primary {
+        color: #fff;
+        background-color: #007bff;
+        border-color: #007bff;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border-radius: 0.25rem;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+    .validation-summary-errors ul {
+        color: red;
+        list-style: none;
+        padding: 0;
+        margin-top: 10px;
+    }
+
+    .field-validation-error {
+        color: red;
+        display: block;
+        margin-top: 5px;
+    }
+</style>

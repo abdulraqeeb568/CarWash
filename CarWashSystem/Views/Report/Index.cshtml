@@ -1,0 +1,40 @@
+@model CarWashSystem.Models.Reports.FinancialSummaryReport
+
+@{
+    ViewBag.Title = "Reporting Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Reporting Dashboard</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Overall Financial Summary</div>
+                <div class="card-body">
+                    <h5 class="card-title">Total Sales Revenue: @Model.TotalSalesRevenue.ToString("C")</h5>
+                    <p class="card-text">Total Outstanding Balance: @Model.TotalOutstandingBalance.ToString("C")</p>
+                    <p class="card-text">Quick overview of financial health.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-white bg-secondary mb-3">
+                <div class="card-header">Key Reports</div>
+                <div class="card-body">
+                    <h5 class="card-title">Explore Detailed Reports</h5>
+                    <ul>
+                        <li>@Html.ActionLink("Service Usage Report", "ServiceUsage")</li>
+                        <li>@Html.ActionLink("Employee Performance Report", "EmployeePerformance")</li>
+                        <li>@Html.ActionLink("Daily Sales Summary", "DailySales")</li>
+                        @* Add more report links here *@
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* You can add quick charts or recent report summaries here *@
+</div>

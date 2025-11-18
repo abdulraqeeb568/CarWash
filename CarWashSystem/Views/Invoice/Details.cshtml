@@ -1,0 +1,14 @@
+﻿@model CarWashSystem.Models.Invoice
+
+<h2>Invoice Details</h2>
+
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Date:</strong> @Model.InvoiceDate</p>
+<p><strong>Total Amount:</strong> @Model.TotalAmount</p>
+<p><strong>Paid:</strong> @Model.AmountPaid</p>
+<p><strong>Balance:</strong> @Model.BalanceDue</p>
+<p><strong>Customer:</strong> @Model.CustomerName</p>
+
+<a href="@Url.Action("Add","Payment", new { invoiceId = Model.Id })" class="btn btn-success">Record Payment</a>
+<a href="@Url.Action("List","Payment", new { invoiceId = Model.Id })" class="btn btn-info">View Payments</a>
+<a href="@Url.Action("List","Invoice")" class="btn btn-secondary">Back</a>

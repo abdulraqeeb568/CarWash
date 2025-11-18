@@ -1,0 +1,25 @@
+﻿@model IEnumerable<CarWashSystem.Models.Payment>
+
+<h2>Payments</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Method</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Amount</td>
+                <td>@p.PaymentDate</td>
+                <td>@p.PaymentMethod</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("List","Invoice")" class="btn btn-secondary">Back</a>

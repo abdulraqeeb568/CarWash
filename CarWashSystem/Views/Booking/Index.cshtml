@@ -1,0 +1,31 @@
+@model List<CarWashSystem.Models.Booking>
+
+<h2>Bookings</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CustomerName</td>
+                <td>@item.ServiceType</td>
+                <td>@item.BookingDate.ToString("g")</td>
+                <td>@item.Status</td>
+                <td>
+                    <a class="btn btn-sm btn-success" href="@Url.Action("Confirm", "Booking", new { id = item.BookingId })">Confirm</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Cancel", "Booking", new { id = item.BookingId })">Cancel</a>
+                    <a class="btn btn-sm btn-primary" href="@Url.Action("Reschedule", "Booking", new { id = item.BookingId })">Reschedule</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

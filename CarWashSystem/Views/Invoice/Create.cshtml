@@ -1,0 +1,82 @@
+﻿@model CarWashSystem.Models.Invoice
+
+@{
+    ViewBag.Title = "Create Invoice";
+}
+
+<h2>Create Invoice</h2>
+<hr />
+
+@using (Html.BeginForm("Create", "Invoice", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <!-- Total Amount -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.TotalAmount, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextBoxFor(m => m.TotalAmount, new { @class = "form-control", type = "number", step = "0.01" })
+                @Html.ValidationMessageFor(m => m.TotalAmount, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Amount Paid -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.AmountPaid, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextBoxFor(m => m.AmountPaid, new { @class = "form-control", type = "number", step = "0.01" })
+                @Html.ValidationMessageFor(m => m.AmountPaid, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Invoice Date -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.InvoiceDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextBoxFor(m => m.InvoiceDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                @Html.ValidationMessageFor(m => m.InvoiceDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.Status, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(m => m.Status,
+                    new SelectList(new[]
+                    {
+                        new { Value = "Pending", Text = "Pending" },
+                        new { Value = "Paid", Text = "Paid" },
+                        new { Value = "Partial", Text = "Partial" }
+                    }, "Value", "Text"),
+                    "Select Status",
+                    new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.Notes, new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextAreaFor(m => m.Notes, new { @class = "form-control", rows = "3" })
+                @Html.ValidationMessageFor(m => m.Notes, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-4">
+                <button type="submit" class="btn btn-success">Save Invoice</button>
+                <a href="@Url.Action("List", "Invoice")" class="btn btn-default">Back to List</a>
+            </div>
+        </div>
+
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,20 @@
+@model CarWashSystem.Models.Booking
+
+@{
+    ViewBag.Title = "Booking Confirmation";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Booking Confirmation</h2>
+    <hr />
+    <p>Your booking has been successfully placed!</p>
+    <p><strong>Booking ID:</strong> @Model.Id</p>
+    <p><strong>Service:</strong> @Model.Service.Name</p>
+    <p><strong>Date and Time:</strong> @Model.BookingDateTime.ToString("dddd, MMMM dd, yyyy h:mm tt")</p>
+    <p>You will receive a confirmation email shortly.</p>
+
+    <div>
+        @Html.ActionLink("Back to Services", "Index", "Service")
+    </div>
+</div>

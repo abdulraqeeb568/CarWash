@@ -1,0 +1,200 @@
+/* Reset and basic setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+body {
+    background: rgba(0, 0, 0, 0.7) url('../img/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-blend-mode: darken;
+    color: white;
+}
+
+/* Navigation Bar */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  background-color: rgba(0, 0, 0, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-list li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.nav-list li a:hover {
+  color: grey;
+}
+
+/* Logo */
+.logo img {
+  width: 70px;
+  height: auto;
+  border: 3px solid white;
+  border-radius: 50%; /* Make the logo round */
+}
+
+/* Search Box */
+.rightNav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#search {
+  padding: 5px;
+  border: 2px solid grey;
+  border-radius: 9px;
+}
+
+/* Button Style */
+.btn {
+  background-color: #fdd835;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Welcome Heading Banner */
+.main-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  text-align: center;
+  border-bottom: none; /* Remove the white line */
+}
+
+.main-box h2 {
+  font-size: 2.5rem;
+  color: #fff;
+  text-shadow: 2px 2px 4px black;
+}
+
+
+/* Main Section */
+.firstSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 80vh; /* Ensure the section takes up enough viewport height */
+  padding: 0 5%;
+}
+
+.firstHalf {
+  width: 60%;
+}
+
+.secondHalf {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.secondHalf img {
+  width: 100%;
+  border: 4px solid white;
+  border-radius: 150px;
+  display: block;
+  margin: auto;
+}
+
+/* Text Styles */
+.text-big {
+  font-size: 41px;
+  margin-bottom: 1rem;
+}
+
+.text-small {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Buttons Section */
+.button {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-start; /* Align buttons to the start in the first section */
+}
+
+/* Logo Above Buttons */
+.big-logo {
+  width: 150px;
+  height: auto;
+  border: 4px solid white;
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+}
+
+/* Footer */
+footer {
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  padding: 1rem;
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .firstSection {
+    flex-direction: column;
+    padding: 2rem 1rem;
+    min-height: auto; /* Adjust height for smaller screens */
+  }
+
+  .firstHalf,
+  .secondHalf {
+    width: 100%;
+    text-align: center;
+  }
+
+  .button {
+    justify-content: center; /* Center buttons on smaller screens */
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center; /* Center navigation items on smaller screens */
+  }
+
+  .nav-bar {
+    padding: 0.5rem 1rem; /* Adjust padding for smaller screens */
+    flex-direction: column; /* Stack logo and navigation on smaller screens */
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .rightNav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+

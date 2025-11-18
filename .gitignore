@@ -1,0 +1,27 @@
+# Visual Studio
+.vs/
+*.db
+*.db-shm
+*.db-wal
+*.dbcache
+*.vsidx
+
+# Build results
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.cache
+*.log
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Other
+*.pdb
+*.tmp

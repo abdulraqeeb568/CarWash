@@ -1,0 +1,81 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Car Wash System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="@Url.Content("~/Content/style.css")" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+@{
+    // Assuming you're using Session directly to store the cart
+    var cart = Session["cart"] as List<CarWashSystem.Models.Service>;
+    var cartCount = cart != null ? cart.Count : 0;
+}
+
+<body>
+    <nav class="nav-bar">
+        <ul class="nav-list">
+            <div class="logo"><img src="@Url.Content("~/Content/img/Logo.jpg")" alt="logo" /></div>
+            <li><a href="@Url.Action("Index", "LocalUser")">Home</a></li>
+            <li><a href="@Url.Action("UserSideServicesView", "Service")">Services</a></li>
+            <li><a href="@Url.Action("BookingHistory", "Booking")">Booking</a></li>
+            <li><a href="@Url.Action("Notifications","Notifications")">Notifications</a></li>
+            <li><a href="@Url.Action("TestView","Test")">Profile management</a></li>
+            <li><a href="@Url.Action("Financial","Financial")">Financial management</a></li>
+
+            @*<li><a href="#payment-option">Payment Option</a></li>
+        <li><a href="#profile management">profile management</a></li>
+        <li><a href="#feedback-and-reviews">Feedback and Reviews</a></li>
+        <li><a href="#customer-support">Customer Support</a></li>*@
+        </ul>
+        <div class="rightNav">
+            @{
+                var userName = Session["FullName"] as string;
+            }
+
+            <div class="user-name" style="color: white; margin-right: 15px; font-weight: bold;">
+                @if (!string.IsNullOrEmpty(userName))
+                {
+                    <span>Welcome, @userName</span>
+                }
+            </div>
+            <input type="text" name="search" id="search" />
+            <button class="btn btn-sm">Search</button>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" style="color:white" href="@Url.Action("Cart", "Booking")">
+                        <i class="fas fa-shopping-cart"></i> Your Cart @*(@cartCount)*@
+                    </a>
+                </li>
+
+            </ul>
+            @if (!string.IsNullOrEmpty(userName))
+            {
+               <ul class="navbar-nav ml-auto">
+                   <li><a href="@Url.Action("Logout", "Account")">Logout</a></li>
+
+               </ul>
+            }
+           
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Car Wash. All rights reserved.</p>
+    </footer>
+
+    <script src="@Url.Content("~/js/script.js")"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

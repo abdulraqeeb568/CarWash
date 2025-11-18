@@ -1,0 +1,139 @@
+﻿@model List<CarWashSystem.Models.Booking>
+
+@{
+    ViewBag.Title = "All Bookings";
+    Layout = "~/Views/Booking/_Create.cshtml"; // Or your admin layout
+}
+
+<h2>All Bookings</h2>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Customer ID</th>
+                <th>Customer Name</th>
+                <th>Service Name</th>
+                <th>Date/Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Id</td>
+                    <td>@booking.CustomerId</td>
+                    <td>@booking.CustomerId </td>
+                    <td>@booking.Service?.Name</td>
+                    <td>@booking.BookingDateTime</td>
+                    <td>@booking.Status</td>
+                    <td>
+                        @if (booking.Status != "Cancelled")
+                        {
+                            <button class="btn btn-sm btn-danger cancel-btn" data-booking-id="@booking.Id">Cancel</button>
+                            <button class="btn btn-sm btn-warning reschedule-btn" data-booking-id="@booking.Id">Reschedule</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="modal fade" id="rescheduleModal" tabindex="-1" role="dialog" aria-labelledby="rescheduleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rescheduleModalLabel">Reschedule Booking</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Select the new date and time for booking ID: <span id="reschedule-booking-id"></span></p>
+                    <input type="datetime-local" id="new-booking-datetime" class="form-control">
+                    <div id="reschedule-error" class="text-danger"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="confirmRescheduleBtn">Reschedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <p>No bookings found.</p>
+}
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Cancel Booking
+            $('.cancel-btn').click(function () {
+                var bookingId = $(this).data('booking-id');
+                if (confirm("Are you sure you want to cancel this booking?")) {
+                    $.ajax({
+                        url: '@Url.Action("CancelBooking", "Booking")',
+                        type: 'POST',
+                        data: { id: bookingId },
+                        success: function (response) {
+                            if (response.success) {
+                                alert("Booking cancelled successfully.");
+                                window.location.reload();
+                            } else {
+                                alert("Error cancelling booking.");
+                            }
+                        },
+                        error: function () {
+                            alert("An error occurred.");
+                        }
+                    });
+                }
+            });
+
+            // Reschedule Booking - Show Modal
+            $('.reschedule-btn').click(function () {
+                var bookingId = $(this).data('booking-id');
+                $('#reschedule-booking-id').text(bookingId);
+                $('#rescheduleModal').modal('show');
+                $('#new-booking-datetime').val(''); // Clear previous value
+                $('#reschedule-error').text('');
+                $('#confirmRescheduleBtn').data('booking-id', bookingId); // Store booking ID in modal button
+            });
+
+            // Reschedule Booking - Confirm in Modal
+            $('#confirmRescheduleBtn').click(function () {
+                var bookingId = $(this).data('booking-id');
+                var newDateTime = $('#new-booking-datetime').val();
+
+                if (!newDateTime) {
+                    $('#reschedule-error').text('Please select a new date and time.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("RescheduleBooking", "Booking")',
+                    type: 'POST',
+                    data: { id: bookingId, newDateTime: newDateTime },
+                    success: function (response) {
+                        if (response.success) {
+                            alert("Booking rescheduled successfully.");
+                            $('#rescheduleModal').modal('hide');
+                            window.location.reload();
+                        } else {
+                            $('#reschedule-error').text("Error rescheduling booking.");
+                        }
+                    },
+                    error: function () {
+                        $('#reschedule-error').text("An error occurred.");
+                    }
+                });
+            });
+        });
+    </script>
+}

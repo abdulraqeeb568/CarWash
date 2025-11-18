@@ -1,0 +1,40 @@
+@model IEnumerable<CarWashSystem.Models.Inventory>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Our Available Car Wash Inventory Management</h2>
+    <hr />
+    <p>
+        @Html.ActionLink("Add New Item", "Add", null, new { @class = "btn btn-success" })
+    </p>
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var inventoryItem in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@inventoryItem.ItemName</h5>
+                            <p class="card-text"><strong>ID:</strong> @inventoryItem.Id</p>
+                            <p class="card-text"><strong>Quantity:</strong> @inventoryItem.Quantity</p>
+                            <p class="card-text"><strong>Reorder Level:</strong> @inventoryItem.ReorderLevel</p>
+                            @* You might want to add buttons for editing or other actions here *@
+                            <a href="@Url.Action("Edit", "Inventory", new { id = inventoryItem.Id })" class="btn btn-secondary">Edit</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-md-12">
+                <p>No inventory items found.</p>
+            </div>
+        }
+    </div>
+</div>

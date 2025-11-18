@@ -1,0 +1,39 @@
+@{
+    ViewBag.Title = "Marketing Action Confirmation";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Marketing Action Confirmation</h2>
+    <hr />
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            <h4>Success!</h4>
+            <p>@TempData["Message"]</p>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            <h4>Error!</h4>
+            <p>@TempData["ErrorMessage"]</p>
+        </div>
+    }
+
+    @if (TempData["SimulatedRecipients"] != null)
+    {
+        <div class="alert alert-info">
+            <p><strong>Simulated Recipients (first few):</strong> @TempData["SimulatedRecipients"]</p>
+            <small>This is a simulation. In a real application, emails would be sent via an email service provider.</small>
+        </div>
+    }
+
+    <p class="mt-4">Your marketing action has been processed.</p>
+
+    <p>
+        @Html.ActionLink("Go to Marketing Dashboard", "Index", null, new { @class = "btn btn-primary" })
+        @Html.ActionLink("Send Another Newsletter/Offer", "SendNewsletter", null, new { @class = "btn btn-secondary ms-2" })
+    </p>
+</div>

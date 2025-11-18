@@ -1,0 +1,67 @@
+@{
+    ViewBag.Title = "Financial Reports";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Financial Reports & Analytics</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Total Sales Revenue (All Time)</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.TotalSalesRevenue.ToString("C")</h5>
+                    <p class="card-text">Sum of all amounts paid from invoices.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-header">Total Outstanding Balance</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.TotalOutstandingBalance.ToString("C")</h5>
+                    <p class="card-text">Total amount still due from pending and partially paid invoices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Further Reports (Expand as needed)</h3>
+    <ul>
+        <li>Sales by Month/Year (Requires more complex DAL queries and potentially Charting Libraries)</li>
+        <li>Payments Received by Method</li>
+        <li>Outstanding Invoices by Customer</li>
+        <li>Average Invoice Value</li>
+    </ul>
+
+    <p>
+        <a href="@Url.Action("Index", "Financial")" class="btn btn-secondary">Back to Financial Dashboard</a>
+    </p>
+</div>
+
+@{
+    ViewBag.Title = "Financial Reports";
+}
+
+<h2>Financial Reports</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Total Invoices</th>
+        <td>@ViewBag.TotalInvoices</td>
+    </tr>
+    <tr>
+        <th>Total Amount Billed</th>
+        <td>@ViewBag.TotalAmount</td>
+    </tr>
+    <tr>
+        <th>Total Received</th>
+        <td>@ViewBag.TotalPaid</td>
+    </tr>
+    <tr>
+        <th>Outstanding</th>
+        <td>@ViewBag.Outstanding</td>
+    </tr>
+</table>

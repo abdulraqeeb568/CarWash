@@ -1,0 +1,559 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<main>
+    <div class="container-fluid px-4">
+        <h1 class="mt-4">Dashboard</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item active">Dashboard</li>
+        </ol>
+        <div class="row">
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">Primary Card</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-warning text-white mb-4">
+                    <div class="card-body">Warning Card</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">Success Card</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-danger text-white mb-4">
+                    <div class="card-body">Danger Card</div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="#">View Details</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-chart-area me-1"></i>
+                        Area Chart Example
+                    </div>
+                    <div class="card-body"><canvas id="myAreaChart" width="100%" height="40"></canvas></div>
+                </div>
+            </div>
+            <div class="col-xl-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar me-1"></i>
+                        Bar Chart Example
+                    </div>
+                    <div class="card-body"><canvas id="myBarChart" width="100%" height="40"></canvas></div>
+                </div>
+            </div>
+        </div>
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                DataTable Example
+            </div>
+            <div class="card-body">
+                <table id="datatablesSimple">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Office</th>
+                            <th>Age</th>
+                            <th>Start date</th>
+                            <th>Salary</th>
+                        </tr>
+                    </thead>
+                    <tfoot>
+                        <tr>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Office</th>
+                            <th>Age</th>
+                            <th>Start date</th>
+                            <th>Salary</th>
+                        </tr>
+                    </tfoot>
+                    <tbody>
+                        <tr>
+                            <td>Shaista</td>
+                            <td>System Architect</td>
+                            <td>Gulberg</td>
+                            <td>61</td>
+                            <td>2011/04/25</td>
+                            <td>Rs.9000</td>
+                        </tr>
+                        <tr>
+                            <td>Maheen</td>
+                            <td>Accountant</td>
+                            <td>Lahore</td>
+                            <td>63</td>
+                            <td>2011/07/25</td>
+                            <td>Rs.1500</td>
+                        </tr>
+                        <tr>
+                            <td>Meesam</td>
+                            <td>Junior Technical Author</td>
+                            <td>Multan</td>
+                            <td>66</td>
+                            <td>2009/01/12</td>
+                            <td>Rs.8000</td>
+                        </tr>
+                        <tr>
+                            <td>Jumana</td>
+                            <td>Senior Javascript Developer</td>
+                            <td>Faisalabaad</td>
+                            <td>22</td>
+                            <td>2012/03/29</td>
+                            <td>Rs.4360</td>
+                        </tr>
+                        <tr>
+                            <td>Altaf Bukhari</td>
+                            <td>Accountant</td>
+                            <td>Ranchna Town</td>
+                            <td>33</td>
+                            <td>2008/11/28</td>
+                            <td>Rs.700</td>
+                        </tr>
+                        <tr>
+                            <td>Haider Ali</td>
+                            <td>Integration Specialist</td>
+                            <td>Dehli Gate</td>
+                            <td>61</td>
+                            <td>2012/12/02</td>
+                            <td>Rs.300</td>
+                        </tr>
+                        <tr>
+                            <td>Hassan Abid</td>
+                            <td>Sales Assistant</td>
+                            <td>Islamabaad</td>
+                            <td>59</td>
+                            <td>2012/08/06</td>
+                            <td>Rs.750</td>
+                        </tr>
+                        <tr>
+                            <td>Khalid Bhatti</td>
+                            <td>Integration Specialist</td>
+                            <td>Kasoor</td>
+                            <td>55</td>
+                            <td>2010/10/14</td>
+                            <td>Rs.900</td>
+                        </tr>
+                        <tr>
+                            <td>Wasif Awais</td>
+                            <td>Javascript Developer</td>
+                            <td>NFC</td>
+                            <td>39</td>
+                            <td>2009/09/15</td>
+                            <td>Rs.2050</td>
+                        </tr>
+                        <tr>
+                            <td>Sonya Shafiq</td>
+                            <td>Software Engineer</td>
+                            <td>Wapda Town</td>
+                            <td>23</td>
+                            <td>2008/12/13</td>
+                            <td>Rs.10300</td>
+                        </tr>
+                        <tr>
+                            <td>Mukhtar Ahmad</td>
+                            <td>Office Manager</td>
+                            <td>MuzafarAbaad</td>
+                            <td>30</td>
+                            <td>2008/12/19</td>
+                            <td>Rs.960</td>
+                        </tr>
+                        <tr>
+                            <td>Abdul Qayyum</td>
+                            <td>Support Lead</td>
+                            <td>Ferozwalla</td>
+                            <td>22</td>
+                            <td>2013/03/03</td>
+                            <td>Rs.3420</td>
+                        </tr>
+                        <tr>
+                            <td>Areeba</td>
+                            <td>Regional Director</td>
+                            <td>China Town</td>
+                            <td>36</td>
+                            <td>2008/10/16</td>
+                            <td>Rs.4600</td>
+                        </tr>
+                        <tr>
+                            <td>Areeba Rafiq</td>
+                            <td>Senior Marketing Designer</td>
+                            <td>Lahore</td>
+                            <td>43</td>
+                            <td>2012/12/18</td>
+                            <td>Rs.3500</td>
+                        </tr>
+                        <tr>
+                            <td>Saqib Anwar</td>
+                            <td>Regional Director</td>
+                            <td>Qulshaan Ravi</td>
+                            <td>19</td>
+                            <td>2010/03/17</td>
+                            <td>Rs.5750</td>
+                        </tr>
+                        <tr>
+                            <td>Asra Batool</td>
+                            <td>Marketing Designer</td>
+                            <td>Lahore</td>
+                            <td>66</td>
+                            <td>2012/11/27</td>
+                            <td>Rs.1500</td>
+                        </tr>
+                        <tr>
+                            <td>Raqeeb Rafiq</td>
+                            <td>Chief Financial Officer (CFO)</td>
+                            <td>Ravi Road</td>
+                            <td>64</td>
+                            <td>2010/06/09</td>
+                            <td>Rs.5,000</td>
+                        </tr>
+                        <tr>
+                            <td>Hadeeqa Fatima</td>
+                            <td>Systems Administrator</td>
+                            <td>Johar Town</td>
+                            <td>59</td>
+                            <td>2009/04/10</td>
+                            <td>Rs.7,500</td>
+                        </tr>
+                        <tr>
+                            <td>Haroon Ahmad</td>
+                            <td>Software Engineer</td>
+                            <td>Batti Chock</td>
+                            <td>41</td>
+                            <td>2012/10/13</td>
+                            <td>Rs.13000</td>
+                        </tr>
+                        <tr>
+                            <td>Junaid Jamshaid</td>
+                            <td>Personnel Lead</td>
+                            <td>Wahdat Road</td>
+                            <td>35</td>
+                            <td>2012/09/26</td>
+                            <td>Rs.2170</td>
+                        </tr>
+                        <tr>
+                            <td>Fakhir</td>
+                            <td>Development Lead</td>
+                            <td>Johar Town</td>
+                            <td>30</td>
+                            <td>2011/09/03</td>
+                            <td>$345,000</td>
+                        </tr>
+                        <tr>
+                            <td>Amant Ali</td>
+                            <td>Chief Marketing Officer (CMO)</td>
+                            <td>Cantt</td>
+                            <td>40</td>
+                            <td>2009/06/25</td>
+                            <td>Rs.6000</td>
+                        </tr>
+                        <tr>
+                            <td>Zahid Ahmad</td>
+                            <td>Pre-Sales Support</td>
+                            <td>DHA</td>
+                            <td>21</td>
+                            <td>2011/12/12</td>
+                            <td>Rs.1450</td>
+                        </tr>
+                        <tr>
+                            <td>Raiees Shoqat</td>
+                            <td>Sales Assistant</td>
+                            <td>Shaewaal</td>
+                            <td>23</td>
+                            <td>2010/09/20</td>
+                            <td>Rs.5600</td>
+                        </tr>
+                        <tr>
+                            <td>Aneela Fatima</td>
+                            <td>Chief Executive Officer (CEO)</td>
+                            <td>G.P.O</td>
+                            <td>47</td>
+                            <td>2009/10/09</td>
+                            <td>Rs.2000</td>
+                        </tr>
+                        <tr>
+                            <td>Gafoor Sajjid</td>
+                            <td>Developer</td>
+                            <td>Lahore</td>
+                            <td>42</td>
+                            <td>2010/12/22</td>
+                            <td>RS.9275</td>
+                        </tr>
+                        <tr>
+                            <td>Jawairia Nasir</td>
+                            <td>Regional Director</td>
+                            <td>Hawaili</td>
+                            <td>28</td>
+                            <td>2010/11/14</td>
+                            <td>Rs.7650</td>
+                        </tr>
+                        <tr>
+                            <td>Bilawal Bhutto</td>
+                            <td>Software Engineer</td>
+                            <td>Karachi</td>
+                            <td>28</td>
+                            <td>2011/06/07</td>
+                            <td>Rs.6850</td>
+                        </tr>
+                        <tr>
+                            <td>Fiaza Shah</td>
+                            <td>Chief Operating Officer (COO)</td>
+                            <td>Ferozwala</td>
+                            <td>48</td>
+                            <td>2010/03/11</td>
+                            <td>Rs.5000</td>
+                        </tr>
+                        <tr>
+                            <td>Shouqat Farooq</td>
+                            <td>Regional Marketing</td>
+                            <td>Karachi</td>
+                            <td>20</td>
+                            <td>2011/08/14</td>
+                            <td>Rs.3000</td>
+                        </tr>
+                        <tr>
+                            <td>Mala Shafiq</td>
+                            <td>Integration Specialist</td>
+                            <td>Islamad</td>
+                            <td>37</td>
+                            <td>2011/06/02</td>
+                            <td>Rs.9400</td>
+                        </tr>
+                        <tr>
+                            <td>Sameer Raza</td>
+                            <td>Developer</td>
+                            <td>Landi Kontal</td>
+                            <td>53</td>
+                            <td>2009/10/22</td>
+                            <td>Rs.1450</td>
+                        </tr>
+                        <tr>
+                            <td>Pehlaaj Dameer</td>
+                            <td>Technical Author</td>
+                            <td>Lahore</td>
+                            <td>27</td>
+                            <td>2011/05/07</td>
+                            <td>Rs.3400</td>
+                        </tr>
+                        <tr>
+                            <td>Ibrar Hashmi</td>
+                            <td>Team Leader</td>
+                            <td>Faisalabaad</td>
+                            <td>22</td>
+                            <td>2008/10/26</td>
+                            <td>Rs.2500</td>
+                        </tr>
+                        <tr>
+                            <td>Mahereen Mahir</td>
+                            <td>Post-Sales support</td>
+                            <td>Mureedky</td>
+                            <td>46</td>
+                            <td>2011/03/09</td>
+                            <td>Rs.3050</td>
+                        </tr>
+                        <tr>
+                            <td>Umair Chodhary</td>
+                            <td>Marketing Designer</td>
+                            <td>Okara</td>
+                            <td>47</td>
+                            <td>2009/12/09</td>
+                            <td>Rs.8675</td>
+                        </tr>
+                        <tr>
+                            <td>Warda Tufail</td>
+                            <td>Office Manager</td>
+                            <td>Faislabaad</td>
+                            <td>51</td>
+                            <td>2008/12/16</td>
+                            <td>Rs.4500</td>
+                        </tr>
+                        <tr>
+                            <td>Hooria Faseeh</td>
+                            <td>Secretary</td>
+                            <td>Sargoodha</td>
+                            <td>41</td>
+                            <td>2010/02/12</td>
+                            <td>Rs.1850</td>
+                        </tr>
+                        <tr>
+                            <td>Vakaar Haroon</td>
+                            <td>Financial Controller</td>
+                            <td>Sadar</td>
+                            <td>62</td>
+                            <td>2009/02/14</td>
+                            <td>Rs.4500</td>
+                        </tr>
+                        <tr>
+                            <td>Taimoor Moonawar</td>
+                            <td>Office Manager</td>
+                            <td>Landhi</td>
+                            <td>37</td>
+                            <td>2008/12/11</td>
+                            <td>Rs.1600</td>
+                        </tr>
+                        <tr>
+                            <td>Jaweed Bashir</td>
+                            <td>Director</td>
+                            <td>Multan Road</td>
+                            <td>65</td>
+                            <td>2008/09/26</td>
+                            <td>Rs.6750</td>
+                        </tr>
+                        <tr>
+                            <td>Osman Ahmad</td>
+                            <td>Support Engineer</td>
+                            <td>Sultaan Poor</td>
+                            <td>64</td>
+                            <td>2011/02/03</td>
+                            <td>Rs.2500</td>
+                        </tr>
+                        <tr>
+                            <td>Bushra Naheed</td>
+                            <td>Software Engineer</td>
+                            <td>Lahore</td>
+                            <td>38</td>
+                            <td>2011/05/03</td>
+                            <td>Rs.1300</td>
+                        </tr>
+                        <tr>
+                            <td>Saira Waheed</td>
+                            <td>Support Engineer</td>
+                            <td>Ali Town</td>
+                            <td>37</td>
+                            <td>2009/08/19</td>
+                            <td>Rs.1375</td>
+                        </tr>
+                        <tr>
+                            <td>Tahir Waheed</td>
+                            <td>Developer</td>
+                            <td>Walto Road</td>
+                            <td>61</td>
+                            <td>2013/08/11</td>
+                            <td>Rs.540</td>
+                        </tr>
+                        <tr>
+                            <td>Fatima Sultan</td>
+                            <td>Support Engineer</td>
+                            <td>Ferozwala</td>
+                            <td>47</td>
+                            <td>2009/07/07</td>
+                            <td>Rs.8500</td>
+                        </tr>
+                        <tr>
+                            <td>Sumaira Bukhari</td>
+                            <td>Data Coordinator</td>
+                            <td>Singapore</td>
+                            <td>64</td>
+                            <td>2012/04/09</td>
+                            <td>$138,575</td>
+                        </tr>
+                        <tr>
+                            <td>Zahida Farooqi</td>
+                            <td>Software Engineer</td>
+                            <td>MM Alam Road</td>
+                            <td>63</td>
+                            <td>2010/01/04</td>
+                            <td>Rs.12250</td>
+                        </tr>
+                        <tr>
+                            <td>Wasif</td>
+                            <td>Software Engineer</td>
+                            <td>Islamabaad</td>
+                            <td>56</td>
+                            <td>2012/06/01</td>
+                            <td>Rs.2500</td>
+                        </tr>
+                        <tr>
+                            <td>Haider</td>
+                            <td>Junior Javascript Developer</td>
+                            <td>Shafiqabaad</td>
+                            <td>43</td>
+                            <td>2013/02/01</td>
+                            <td>Rs.1000</td>
+                        </tr>
+                        <tr>
+                            <td>Mishal</td>
+                            <td>Sales Assistant</td>
+                            <td>Pindi</td>
+                            <td>46</td>
+                            <td>2011/12/06</td>
+                            <td>Rs.3500</td>
+                        </tr>
+                        <tr>
+                            <td>Tehreem</td>
+                            <td>Regional Director</td>
+                            <td>Mureedky</td>
+                            <td>47</td>
+                            <td>2011/03/21</td>
+                            <td>Rs.3000</td>
+                        </tr>
+                        <tr>
+                            <td>Beenish</td>
+                            <td>Systems Administrator</td>
+                            <td>Rana Town</td>
+                            <td>21</td>
+                            <td>2009/02/27</td>
+                            <td>Rs.1320</td>
+                        </tr>
+                        <tr>
+                            <td>Junaid</td>
+                            <td>Developer</td>
+                            <td>DHA</td>
+                            <td>30</td>
+                            <td>2010/07/14</td>
+                            <td>Rs.1500</td>
+                        </tr>
+                        <tr>
+                            <td>Haroon</td>
+                            <td>Regional Director</td>
+                            <td>Chaburjji</td>
+                            <td>51</td>
+                            <td>2008/11/13</td>
+                            <td>Rs.1000</td>
+                        </tr>
+                        <tr>
+                            <td>Fahad</td>
+                            <td>Javascript Developer</td>
+                            <td>Sheikhupura</td>
+                            <td>29</td>
+                            <td>2011/06/27</td>
+                            <td>Rs.2000</td>
+                        </tr>
+                        <tr>
+                            <td>Farhan</td>
+                            <td>Customer Support</td>
+                            <td>Lahore</td>
+                            <td>27</td>
+                            <td>2011/01/25</td>
+                            <td>Rs.12,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>

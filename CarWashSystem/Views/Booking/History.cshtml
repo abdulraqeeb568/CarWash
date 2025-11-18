@@ -1,0 +1,13 @@
+@model List<CarWashSystem.Models.Booking>
+<h2>Your Booking History</h2>
+<table>
+    <tr><th>Service</th><th>Date</th><th>Status</th></tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ServiceType</td>
+            <td>@item.BookingDate.ToString("g")</td>
+            <td>@item.Status</td>
+        </tr>
+    }
+</table>

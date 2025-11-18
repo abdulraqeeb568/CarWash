@@ -1,0 +1,53 @@
+@{
+    ViewBag.Title = "Marketing Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Ensure this path is correct
+}
+
+<div class="container">
+    <h2>Marketing Dashboard</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Promotional Campaigns</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.ActivePromotions Active Promotions</h5>
+                    <p class="card-text">Manage your discounts and special offers to attract and retain customers.</p>
+                    <p>
+                        @Html.ActionLink("View All Promotions", "Promotions", null, new { @class = "btn btn-light btn-sm" })
+                        @Html.ActionLink("Create New Promotion", "CreatePromotion", null, new { @class = "btn btn-outline-light btn-sm" })
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Customer Segmentation</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.TotalSegments Customer Segments</h5>
+                    <p class="card-text">Organize customers into targeted groups for personalized marketing.</p>
+                    <p>
+                        @Html.ActionLink("View All Segments", "CustomerSegments", null, new { @class = "btn btn-light btn-sm" })
+                        @Html.ActionLink("Create New Segment", "CreateSegment", null, new { @class = "btn btn-outline-light btn-sm" })
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light mb-3">
+                <div class="card-header">Newsletter & Offers</div>
+                <div class="card-body">
+                    <h5 class="card-title">Send Targeted Communications</h5>
+                    <p class="card-text">Reach out to your customers with newsletters, updates, and special offers directly.</p>
+                    <p>
+                        @Html.ActionLink("Send Newsletter / Offer", "SendNewsletter", null, new { @class = "btn btn-info" })
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

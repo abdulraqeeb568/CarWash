@@ -1,0 +1,34 @@
+﻿@model IEnumerable<CarWashSystem.Models.Invoice>
+
+<h2>Invoices</h2>
+<a href="@Url.Action("Create","Invoice")" class="btn btn-primary">Create Invoice</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Paid</th>
+            <th>Balance</th>
+            <th>Customer</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var invoice in Model)
+        {
+            <tr>
+                <td>@invoice.Id</td>
+                <td>@invoice.InvoiceDate.ToShortDateString()</td>
+                <td>@invoice.TotalAmount</td>
+                <td>@invoice.AmountPaid</td>
+                <td>@invoice.BalanceDue</td>
+                <td>@invoice.CustomerName</td>
+                <td><a href="@Url.Action("Details","Invoice", new { id = invoice.Id })">View</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

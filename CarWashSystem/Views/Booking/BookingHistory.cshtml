@@ -1,0 +1,100 @@
+﻿@model List<CarWashSystem.Models.Booking>
+
+@{
+    ViewBag.Title = "Booking History";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<style>
+    body {
+        color: black !important;
+    }
+
+    .history-container {
+        background-color: #f8f9fa;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        color: black;
+    }
+
+    .history-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+        color: black;
+    }
+
+    .table {
+        margin: 0 auto;
+        background-color: white;
+        color: black;
+    }
+
+        .table thead {
+            background-color: #343a40;
+            color: white;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    .no-history {
+        font-size: 1.1rem;
+        color: #6c757d;
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004b9d;
+        }
+</style>
+
+<main class="container py-5 text-center">
+    <div class="history-container">
+        <h2 class="history-title">Your Booking History</h2>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered text-center align-middle">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Booking Date & Time</th>
+                            <th>Status</th>
+                            <th>Date Booked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td>@booking.Service.Name</td>
+                                <td>@booking.BookingDateTime.ToString("g")</td>
+                                <td>@booking.Status</td>
+                                <td>@booking.BookingDate.ToString("g")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="no-history">
+                <p>You have not made any bookings yet.</p>
+                <p><a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">Browse Services</a></p>
+            </div>
+        }
+    </div>
+</main>

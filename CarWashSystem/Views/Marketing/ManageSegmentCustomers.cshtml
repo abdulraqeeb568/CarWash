@@ -1,0 +1,102 @@
+@model CarWashSystem.Models.CustomerSegment @* Model is the segment itself, customers are in its list properties *@
+
+@{
+    ViewBag.Title = $"Manage Customers for Segment: {Model.SegmentName}";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Manage Customers for Segment: "@Model.SegmentName"</h2>
+    <hr />
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success mt-3">@TempData["Message"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mt-3">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Customers In This Segment (@Model.SegmentCustomers.Count)</h3>
+            @if (Model.SegmentCustomers != null && Model.SegmentCustomers.Any())
+            {
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var customer in Model.SegmentCustomers)
+                        {
+                            <tr>
+                                <td>@(customer.FirstName + " " + customer.LastName)</td>
+                                <td>@customer.Email</td>
+                                <td>
+                                    @using (Html.BeginForm("RemoveCustomerFromSegment", "Marketing", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("segmentId", Model.SegmentId)
+                                        @Html.Hidden("customerId", customer.Id)
+                                        <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>No customers currently assigned to this segment.</p>
+            }
+        </div>
+
+        <div class="col-md-6">
+            <h3>Customers Not In This Segment (@ViewBag.CustomersNotInSegment.Count)</h3>
+            @if (ViewBag.CustomersNotInSegment != null && ViewBag.CustomersNotInSegment.Any())
+            {
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var customer in ViewBag.CustomersNotInSegment)
+                        {
+                            <tr>
+                                <td>@(customer.FirstName + " " + customer.LastName)</td>
+                                <td>@customer.Email</td>
+                                <td>
+                                    @using (Html.BeginForm("AddCustomerToSegment", "Marketing", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("segmentId", Model.SegmentId)
+                                        @Html.Hidden("customerId", customer.Id)
+                                        <button type="submit" class="btn btn-sm btn-success">Add</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>All available customers are already in this segment, or no other customers are registered.</p>
+            }
+        </div>
+    </div>
+
+    <p class="mt-4">
+        @Html.ActionLink("Back to Segments List", "CustomerSegments", null, new { @class = "btn btn-secondary" })
+    </p>
+</div>

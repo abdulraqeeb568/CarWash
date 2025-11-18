@@ -1,0 +1,59 @@
+@model CarWashSystem.Models.Booking
+
+@{
+    ViewBag.Title = "Payment";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Payment for Your Booking</h2>
+    <hr />
+    <p><strong>Booking ID:</strong> @ViewBag.BookingId</p>
+    <p><strong>Service:</strong> @ViewBag.ServiceName</p>
+    <p><strong>Amount:</strong> @(((decimal)ViewBag.Amount) / 100).ToString("C")</p>
+
+    <button id="stripe-checkout-button" class="btn btn-success">Pay with Stripe</button>
+
+    <p class="text-danger" id="payment-error"></p>
+    <p class="text-success" id="payment-success"></p>
+</div>
+
+@section scripts {
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        var stripe = Stripe('@ViewBag.StripePublishableKey'); // Replace with your actual key
+        var checkoutButton = document.getElementById('stripe-checkout-button');
+        var paymentError = document.getElementById('payment-error');
+        var paymentSuccess = document.getElementById('payment-success');
+
+        checkoutButton.addEventListener('click', function() {
+            fetch('/Booking/CreateStripeSession', { // Controller action to create a Stripe Session
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    bookingId: @ViewBag.BookingId,
+                    amount: @ViewBag.Amount,
+                    serviceName: '@ViewBag.ServiceName'
+                })
+            })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(session) {
+                if (session && session.id) {
+                    return stripe.redirectToCheckout({ sessionId: session.id });
+                } else if (session && session.error) {
+                    paymentError.textContent = session.error;
+                } else {
+                    paymentError.textContent = 'An error occurred during checkout.';
+                }
+            })
+            .catch(function(error) {
+                console.error('Error:', error);
+                paymentError.textContent = 'An error occurred during checkout.';
+            });
+        });
+    </script>
+}

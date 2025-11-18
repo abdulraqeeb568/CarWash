@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<div class="main-box">
+    <h2>Welcome to Our Car Wash Service</h2>
+</div>
+
+<div class="firstSection">
+    <div class="firstHalf">
+        <p class="text-big">The Future of Car Wash is here</p>
+        <p class="text-small">
+            In this world of 7 billion people, we need to educate all of them. This is the future of technology, and we are proud to say that "The Future of Car Wash is here." Professional and eco-friendly car cleaning services.
+        </p>
+    </div>
+
+    <div class="secondHalf">
+        <img src="@Url.Content("~/Content/img/Logo.jpg")" alt="Car Wash Logo" class="big-logo" />
+
+        <section class="button">
+            <a href="/Account/Register" class="btn btn-sm">Sign-In</a>
+            <a href="/Account/Login" class="btn btn-sm">Log-In</a>
+        </section>
+    </div>
+</div>

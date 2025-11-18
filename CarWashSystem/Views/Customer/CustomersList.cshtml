@@ -1,0 +1,37 @@
+﻿@model List<CarWashSystem.Models.Customer>
+
+@{
+    ViewBag.Title = "Customers List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // or _MainLayout.cshtml
+}
+
+<h2 class="text-center my-4">Registered Customers</h2>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-bordered text-center table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Password Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model[i].Name</td>
+                    <td>@Model[i].Email</td>
+                    <td>@Model[i].PasswordHash</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info text-center">No customers found.</div>
+}

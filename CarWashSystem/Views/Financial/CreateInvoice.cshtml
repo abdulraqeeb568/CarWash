@@ -1,0 +1,74 @@
+@model CarWashSystem.Models.Invoice
+
+@{
+    ViewBag.Title = "Create Invoice";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; // Change if you use Admin layout
+}
+
+<h2>Create Invoice</h2>
+
+@using (Html.BeginForm("CreateInvoice", "Financial", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Customer</label>
+        @Html.DropDownListFor(m => m.CustomerId,
+            new SelectList(ViewBag.Customers, "Id", "CustomerName"),
+            "-- Select Customer --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CustomerId)
+    </div>
+
+    <div class="form-group">
+        <label>Booking</label>
+        @Html.DropDownListFor(m => m.BookingId,
+            new SelectList(ViewBag.Bookings, "BookingId", "BookingId"),
+            "-- Select Booking --",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.BookingId)
+    </div>
+
+    <div class="form-group">
+        <label>Invoice Date</label>
+        @Html.TextBoxFor(m => m.InvoiceDate, new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.InvoiceDate)
+    </div>
+
+    <div class="form-group">
+        <label>Total Amount</label>
+        @Html.TextBoxFor(m => m.TotalAmount, new { @class = "form-control", type = "number", step = "0.01" })
+        @Html.ValidationMessageFor(m => m.TotalAmount)
+    </div>
+
+    <div class="form-group">
+        <label>Amount Paid</label>
+        @Html.TextBoxFor(m => m.AmountPaid, new { @class = "form-control", type = "number", value = "0", step = "0.01" })
+        @Html.ValidationMessageFor(m => m.AmountPaid)
+    </div>
+
+    <div class="form-group">
+        <label>Payment Due Date</label>
+        @Html.TextBoxFor(m => m.PaymentDueDate, new { @class = "form-control", type = "date" })
+    </div>
+
+    <div class="form-group">
+        <label>Status</label>
+        @Html.DropDownListFor(m => m.Status,
+            new List<SelectListItem> {
+                new SelectListItem{Text="Pending", Value="Pending"},
+                new SelectListItem{Text="Partially Paid", Value="Partially Paid"},
+                new SelectListItem{Text="Paid", Value="Paid"}
+            },
+            new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Notes</label>
+        @Html.TextAreaFor(m => m.Notes, new { @class = "form-control" })
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Create Invoice</button>
+    <a href="@Url.Action("Invoices", "Financial")" class="btn btn-secondary">Cancel</a>
+}

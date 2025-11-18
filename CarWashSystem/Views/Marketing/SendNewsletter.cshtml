@@ -1,0 +1,90 @@
+@model CarWashSystem.Models.ViewModels.NewsletterViewModel
+
+@{
+    ViewBag.Title = "Send Newsletter / Offers";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <h2>Send Newsletter / Offers</h2>
+    <hr />
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group row mb-3">
+                @Html.LabelFor(model => model.Subject, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.Subject, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Subject, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group row mb-3">
+                @Html.LabelFor(model => model.MessageBody, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextAreaFor(model => model.MessageBody, new { @class = "form-control", rows = 10 })
+                    @Html.ValidationMessageFor(model => model.MessageBody, "", new { @class = "text-danger" })
+                    <small class="form-text text-muted">You can use basic HTML tags for formatting if needed.</small>
+                </div>
+            </div>
+
+            <div class="form-group row mb-3">
+                <div class="col-md-offset-2 col-md-10">
+                    <div class="form-check">
+                        @Html.CheckBoxFor(model => model.SendToAllCustomers, new { @class = "form-check-input" })
+                        @Html.LabelFor(model => model.SendToAllCustomers, new { @class = "form-check-label" })
+                        @Html.ValidationMessageFor(model => model.SendToAllCustomers, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row mb-3">
+                @Html.LabelFor(model => model.SelectedSegmentIds, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.ListBoxFor(model => model.SelectedSegmentIds, Model.CustomerSegments, new { @class = "form-control", multiple = "multiple", size = 5 })
+                    @Html.ValidationMessageFor(model => model.SelectedSegmentIds, "", new { @class = "text-danger" })
+                    <small class="form-text text-muted">Hold Ctrl (Windows) / Cmd (Mac) to select multiple segments. This selection is ignored if 'Send to All Customers' is checked.</small>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Send Newsletter" class="btn btn-primary" />
+                    @Html.ActionLink("Back to Marketing Dashboard", "Index", null, new { @class = "btn btn-secondary ms-2" })
+                </div>
+            </div>
+        </div>
+    }
+
+    <div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            // Function to enable/disable segment dropdown based on "Send to All" checkbox
+            function toggleSegmentSelection() {
+                if ($('#SendToAllCustomers').is(':checked')) {
+                    $('#SelectedSegmentIds').prop('disabled', true);
+                } else {
+                    $('#SelectedSegmentIds').prop('disabled', false);
+                }
+            }
+
+            // Call on page load
+            toggleSegmentSelection();
+
+            // Attach change event listener to the checkbox
+            $('#SendToAllCustomers').change(function () {
+                toggleSegmentSelection();
+            });
+        });
+    </script>
+}
